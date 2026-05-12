@@ -1,0 +1,97 @@
+{
+  "generated_at": "2026-05-12T13:41:25.573Z",
+  "model": "MiniMax/speech-2.8-hd",
+  "voice_id": "Japanese_IntellectualSenior",
+  "speed": 0.96,
+  "total_duration": 424.404,
+  "pages": [
+    {
+      "id": "title",
+      "page": "01",
+      "title": "RED（小紅書）KOL & KOC Recommendation",
+      "audio": "assets/audio/pages/page-01.mp3",
+      "duration": 42.552,
+      "reused": true
+    },
+    {
+      "id": "strategy-1",
+      "page": "02",
+      "title": "KOL と素人 KOC のダブルエンジン",
+      "audio": "assets/audio/pages/page-02.mp3",
+      "duration": 46.728,
+      "reused": true
+    },
+    {
+      "id": "strategy-2",
+      "page": "03",
+      "title": "同じ戦略を、より実行しやすい形に整理",
+      "audio": "assets/audio/pages/page-03.mp3",
+      "duration": 43.344,
+      "reused": true
+    },
+    {
+      "id": "kol-yuri-fifiona",
+      "page": "04",
+      "title": "Lifestyle & Parenting KOL：信頼感のある在日ママ文脈",
+      "audio": "assets/audio/pages/page-04.mp3",
+      "duration": 39.888,
+      "reused": true
+    },
+    {
+      "id": "kol-nana-jerry",
+      "page": "05",
+      "title": "0〜6ヶ月ママに近い KOL 候補",
+      "audio": "assets/audio/pages/page-05.mp3",
+      "duration": 33.588,
+      "reused": true
+    },
+    {
+      "id": "kol-mom-reirei",
+      "page": "06",
+      "title": "若いママ層への接点を作る候補",
+      "audio": "assets/audio/pages/page-06.mp3",
+      "duration": 33.588,
+      "reused": true
+    },
+    {
+      "id": "strategy-3",
+      "page": "07",
+      "title": "KOL と KOC を同時に設計する理由",
+      "audio": "assets/audio/pages/page-07.mp3",
+      "duration": 43.056,
+      "reused": true
+    },
+    {
+      "id": "koc-matrix",
+      "page": "08",
+      "title": "最も適した人を探す：素人口コミマトリックス",
+      "audio": "assets/audio/pages/page-08.mp3",
+      "duration": 39.132,
+      "reused": true
+    },
+    {
+      "id": "koc-type1",
+      "page": "09",
+      "title": "Type 1：妊娠中のママ候補",
+      "audio": "assets/audio/pages/page-09.mp3",
+      "duration": 30.348,
+      "reused": true
+    },
+    {
+      "id": "koc-type2",
+      "page": "10",
+      "title": "Type 2：0〜6ヶ月の乳児家庭候補",
+      "audio": "assets/audio/pages/page-10.mp3",
+      "duration": 33.984,
+      "reused": true
+    },
+    {
+      "id": "koc-type3",
+      "page": "11",
+      "title": "Type 3：育児関連知識を発信する KOC",
+      "audio": "assets/audio/pages/page-11.mp3",
+      "duration": 38.196,
+      "reused": true
+    }
+  ]
+}

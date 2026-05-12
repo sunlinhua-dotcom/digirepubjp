@@ -1,0 +1,10 @@
+{
+  "name": "red-kol-koc-interactive-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tts": "node scripts/generate-minimax-tts.mjs",
+    "preview": "python3 -m http.server 4615",
+    "check": "node scripts/check-assets.mjs"
+  }
+}
