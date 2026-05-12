@@ -20,6 +20,7 @@ coverage/
 playwright-report/
 test-results/
 red-kol-interactive-*.png
+red-kol-responsive-*.png
 red_kol_interactive_web/screenshots/
 red_kol_interactive_web/assets/slide-screenshots/*.pdf
 red_kol_interactive_web/assets/ppt-media/*.tiff

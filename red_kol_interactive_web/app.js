@@ -5,7 +5,9 @@ const state = {
   speaking: false,
   autoSpeakAfterTurn: false,
   audioManifest: null,
-  audio: new Audio()
+  audio: new Audio(),
+  touchStartX: 0,
+  touchStartY: 0
 };
 
 const $ = (selector) => document.querySelector(selector);
@@ -135,6 +137,7 @@ function renderTabs() {
 
 function render() {
   const slide = deck[state.index];
+  document.documentElement.style.setProperty("--deck-index", state.index + 1);
   els.pageNo.textContent = `${slide.no} / ${String(deck.length).padStart(2, "0")}`;
   els.sectionName.textContent = slide.section;
   els.title.textContent = slide.title;
@@ -200,18 +203,51 @@ function goTo(index, speakAfter = false) {
   }
 }
 
-els.prev.addEventListener("click", () => goTo(state.index - 1, state.autoSpeakAfterTurn));
-els.next.addEventListener("click", () => goTo(state.index + 1, state.autoSpeakAfterTurn));
+function nextPage() {
+  goTo(state.index + 1, state.autoSpeakAfterTurn);
+}
+
+function prevPage() {
+  goTo(state.index - 1, state.autoSpeakAfterTurn);
+}
+
+els.prev.addEventListener("click", prevPage);
+els.next.addEventListener("click", nextPage);
 els.voice.addEventListener("click", speakCurrent);
 
 window.addEventListener("keydown", (event) => {
-  if (event.key === "ArrowLeft") goTo(state.index - 1, state.autoSpeakAfterTurn);
-  if (event.key === "ArrowRight") goTo(state.index + 1, state.autoSpeakAfterTurn);
+  const target = event.target;
+  const isTyping = target?.matches?.("input, textarea, select, [contenteditable='true']");
+  if (isTyping) return;
+
+  if (["ArrowLeft", "PageUp"].includes(event.key)) {
+    event.preventDefault();
+    prevPage();
+  }
+  if (["ArrowRight", "PageDown"].includes(event.key)) {
+    event.preventDefault();
+    nextPage();
+  }
   if (event.key === " ") {
     event.preventDefault();
     speakCurrent();
   }
 });
+
+window.addEventListener("touchstart", (event) => {
+  const touch = event.changedTouches[0];
+  state.touchStartX = touch.clientX;
+  state.touchStartY = touch.clientY;
+}, { passive: true });
+
+window.addEventListener("touchend", (event) => {
+  const touch = event.changedTouches[0];
+  const dx = touch.clientX - state.touchStartX;
+  const dy = touch.clientY - state.touchStartY;
+  if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.35) return;
+  if (dx < 0) nextPage();
+  if (dx > 0) prevPage();
+}, { passive: true });
 
 async function loadAudioManifest() {
   try {
