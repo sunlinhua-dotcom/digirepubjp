@@ -5,15 +5,22 @@
 ## 本地预览
 
 ```bash
-cd red_kol_interactive_web
 npm run preview
 ```
 
 然后打开：
 
 ```text
-http://127.0.0.1:4615/
+http://127.0.0.1:4616/
 ```
+
+`red_kol_interactive_web/` 是实际网页目录；仓库根目录提供 Zeabur / 静态托管入口。
+
+## Zeabur 部署
+
+Zeabur 会使用根目录 `package.json` 的 `npm start`，并通过 `process.env.PORT` 暴露服务。默认本地 fallback 端口为 `8080`。
+
+根路径 `/` 会直接服务互动网页，不需要访问子目录。
 
 ## 内容
 

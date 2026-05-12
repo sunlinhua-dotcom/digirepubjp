@@ -1,0 +1,10 @@
+{
+  "name": "digirepubjp-red-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve-static.mjs",
+    "preview": "PORT=4616 node scripts/serve-static.mjs",
+    "check": "cd red_kol_interactive_web && npm run check"
+  }
+}
